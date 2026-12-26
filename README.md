@@ -8,6 +8,10 @@ A small battery box for the wall that you can print and build yourself. A guard 
 
 The case is 84 × 123 × 30 mm. It needs no wires, so it can go where the round goes.
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 > [!IMPORTANT]
 > This is a proof of concept, meant for a company to take and develop into a finished product. The program compiles and its logic is tested on a computer, but nothing has been printed, wired or run on real boards yet. Have someone qualified check the design and the wiring before you use it.
 
@@ -160,9 +164,7 @@ The radio board uses D1 to D5 and D8 to D10. The reader shares D8 to D10 with it
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#guard-tour-check-in-point).
 
 The board replaces the wiring above. The radio boards and the card reader are the same bought ones, and the program does not change. The pictures leave out the push switch, and show the green LED in red.
 
