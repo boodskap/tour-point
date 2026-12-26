@@ -91,7 +91,7 @@ About **₹2,450** for one point, before delivery. The kit, cell, charger, conta
 |---|---|
 | Seeed XIAO nRF52840 with Wio-SX1262 radio and antenna, sold as a kit ([Robocraze](https://robocraze.com/products/seeed-studio-xiao-nrf52840-module-wio-sx1262-kit-for-meshtastic)) | 1,519 |
 | RC522 card reader board, 60 × 39.5 mm, 3.3 V ([Robocraze](https://robocraze.com/products/rfid-rc522-mfrc)). Buy it **without its pin header soldered on** | 89 |
-| LiPo cell 103450, 3.7 V 1800 mAh, with protection board ([Probots](https://probots.co.in/3-7v-1800mah-lipo-battery-103450-open-ended.html)) | 339 |
+| LiPo cell 103450, 3.7 V 1800 mAh, with protection board, at most 50.5 mm long over everything ([Probots](https://probots.co.in/3-7v-1800mah-lipo-battery-103450-open-ended.html)) | 339 |
 | TP4056 charger board, USB-C, with protection: B+, B−, OUT+ and OUT− pads ([Robocraze](https://robocraze.com/products/tp4056-battery-charger-c-type-module-with-protection-1)). Or our own [board with a temperature sensor](https://github.com/boodskap/lora-receiver/tree/main/hardware/battery-pack-pcb), which nobody has made or tested yet | 18 |
 | Magnetic spring contact pair, 2-pin ([Probots](https://probots.co.in/2p-magnetic-spring-loaded-pogo-pin-male-female-connector-socket-2-54-mm-pitch-dip.html)) | 149 |
 | Push switch, 12 × 12 × 7.3 mm, with a square stem | 5 (est.) |
@@ -105,6 +105,8 @@ About **₹2,450** for one point, before delivery. The kit, cell, charger, conta
 | About 110 g of PETG or ASA filament | 120 (est.) |
 | Perfboard, wire, heat-shrink tube, 1 mm foam tape, glue | 110 (est.) |
 | One card or fob for each guard | 15 each (est.) |
+
+> **The battery cell's length:** ask the shop for it or measure it before you buy several: many are 51 to 54 mm and do not fit. Never press, bend or fold a cell to make it fit. If yours is longer, take type 103048 (48 x 30 x 10 mm, about 1500 mAh) or 103040 (40 x 30 x 10 mm, 1200 mAh), also with a protection board. The battery then lasts about a sixth or a third less.
 
 The makers' own data sheets could not be opened from where this was designed. The figures for the reader's chip (MFRC522) come from search excerpts of an older edition of [NXP's data sheet](https://www.nxp.com/docs/en/data-sheet/MFRC522.pdf), so check them. RC522 boards are made by many makers and are not all the same.
 
