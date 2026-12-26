@@ -1,0 +1,54 @@
+partdown 3
+part "Lid" {
+  use case = part("case.part")
+  material "PETG"
+  color "#ece9e1"
+  made by print(walls: 4, infill: 60)
+  or made by print(walls: 4, infill: 60), material "ASA"
+  // rough: usual size of an RC522 reader board. Measure yours.
+  param reader_l = 60 mm in 56..62 mm "Reader board length"
+  param reader_w = 39.5 mm in 38..40.2 mm "Reader board width"
+  let room = case.room
+  let width = room + 2.6 mm
+  let reader_y = 97.9 mm
+  let column_x = -14 mm
+  // Covers the electronics bay, level with the pack's face
+  sketch plan on xy(21.6 mm) { outline = rect(82.8 mm, width, center: [0, 40.6 mm + width / 2]) }
+  plate = extrude(plan, 2 mm)
+  far_corners = fillet(edges(plate.back, plate.left + plate.right), 5 mm)
+  soft = chamfer(edges(plate.top, plate.sides + far_corners), 0.6 mm)
+  // Pad that the reader board's flat back lies on. It stops short of the row of solder joints at the left end
+  // why: it also makes the lid 3.6 mm thick here, because a hard push on the card spot broke a 2 mm lid in a simulation
+  sketch pad_plan on xy(20 mm) { pad = rect(56 mm, reader_w + 1 mm, center: [3.5 mm, reader_y]) }
+  pad = extrude(pad_plan, 1.6 mm)
+  // Fence that keeps the reader board from sliding
+  sketch fence_plan on xy(18.4 mm) {
+    outer = rect(reader_l + 4 mm, reader_w + 2.6 mm, center: [0, reader_y])
+    inner = rect(reader_l + 0.6 mm, reader_w + 0.6 mm, center: [0, reader_y])
+    fence = outer - inner
+  }
+  fence = extrude(fence_plan, 3.2 mm)
+  // Two bosses for the frame that holds the reader board
+  sketch boss_plan on xy(17.4 mm) { bosses = repeat(circle(d: 6 mm), at: [[-34.6 mm, reader_y], [34.6 mm, reader_y]]) }
+  bosses = extrude(boss_plan, 4.2 mm)
+  boss_pilots = hole(bosses.bottom, at: [[-34.6 mm, 0 mm - reader_y], [34.6 mm, 0 mm - reader_y]], d: 2.1 mm, depth: 5 mm)
+  screws = hole(plate.top, at: [[-36.2 mm, 44.4 mm], [36.2 mm, 44.4 mm], [-36.2 mm, 38 mm + room], [36.2 mm, 38 mm + room]], d: 2.8 mm, countersink_d: 5 mm)
+  // The screw of the pack's lock goes through here into the case
+  lock_hole = hole(plate.top, at: [[case.lock_x, 45.8 mm]], d: 3.3 mm)
+  // Button, light and sound, one above the other
+  button_hole = hole(plate.top, at: [[column_x, 68 mm]], d: 13.8 mm)
+  light_hole = hole(plate.top, at: [[column_x, 57.6 mm]], d: 3.4 mm)
+  sketch sound_plan on plate.top { slots = repeat(rect(1.6 mm, 7 mm, corner: 0.7 mm), at: row(from: [column_x - 6 mm, 49.4 mm], to: [column_x + 6 mm, 49.4 mm], count: 5)) }
+  sound = cut(sound_plan)
+  // What to do, in two steps
+  // why: the target's middle lies over the reader's antenna, which is at the right end of its board
+  let target_x = 10 mm
+  sketch words_plan on plate.top {
+    one = text("1  PRESS", height: 4.6 mm, font: bold, at: [-2 mm, 65.7 mm])
+    two = text("2  CARD", height: 4.6 mm, font: bold, at: [-36.5 mm, reader_y - 2.3 mm])
+    ring_a = circle(d: 37 mm, center: [target_x, reader_y]) - circle(d: 35 mm, center: [target_x, reader_y])
+  }
+  words = cut(words_plan, depth: 0.4 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(plate.top, at: [0, 80 mm])
+}

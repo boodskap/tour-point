@@ -1,0 +1,210 @@
+{
+ "model": "model.json",
+ "out": "docs/images",
+ "looks": {
+  "knob": "orange",
+  "pack": "blue",
+  "cover": "blue",
+  "clamp": "teal",
+  "lock": "teal",
+  "cell": "lipo",
+  "charger": "board",
+  "reader": "board",
+  "pcb": "pcb",
+  "plugs": "connector",
+  "xiao": "pcb_black",
+  "lora": "pcb_black",
+  "switch": "dark",
+  "buzzer": "black",
+  "led": "green"
+ },
+ "cutaway": {
+  "turn": {
+   "x": 90
+  },
+  "cut": [
+   "lid",
+   "lock"
+  ],
+  "plane": {
+   "axis": "x",
+   "at": 1,
+   "remove": "+"
+  },
+  "view": [
+   0.4,
+   -1,
+   0.38
+  ],
+  "scene": [
+   {
+    "name": "wall",
+    "box": [
+     170,
+     200,
+     10
+    ],
+    "at": [
+     0,
+     66,
+     -5
+    ],
+    "look": "wall"
+   },
+   {
+    "name": "card",
+    "box": [
+     54,
+     85.6,
+     0.9
+    ],
+    "at": [
+     -26,
+     122,
+     38
+    ],
+    "look": "#2f6fb2",
+    "round": 0.3
+   }
+  ],
+  "labels": {
+   "card": [
+    "The guard's card",
+    "held flat on the lid"
+   ],
+   "reader": [
+    "Card reader",
+    "reads the card's number"
+   ],
+   "knob": [
+    "Button",
+    "wakes the reader"
+   ],
+   "pack": [
+    "Battery pack",
+    "snaps out to charge"
+   ],
+   "lora": [
+    "LoRa board",
+    "sends the check-in"
+   ],
+   "xiao": [
+    "XIAO nRF52840",
+    "runs the program"
+   ],
+   "lid": [
+    "Printed lid",
+    "cut open here"
+   ],
+   "wall": [
+    "Wall of the building"
+   ],
+   "pcb": [
+    "Circuit board",
+    "joins all the parts"
+   ]
+  }
+ },
+ "exploded": {
+  "rows": [
+   [
+    "lock"
+   ],
+   [
+    "knob",
+    "lid"
+   ],
+   "reader",
+   "clamp",
+   [
+    "pack"
+   ],
+   [
+    "charger",
+    "cell"
+   ],
+   [
+    "cover",
+    "switch",
+    "led",
+    "buzzer",
+    "plugs",
+    "xiao",
+    "lora"
+   ],
+   "pcb",
+   "case"
+  ],
+  "gap": 5,
+  "labels": {
+   "lid": [
+    "Lid",
+    "printed"
+   ],
+   "knob": [
+    "Button",
+    "printed"
+   ],
+   "reader": [
+    "Card reader",
+    "RC522 board"
+   ],
+   "clamp": [
+    "Reader frame",
+    "printed"
+   ],
+   "lock": [
+    "Pack lock",
+    "printed"
+   ],
+   "pack": [
+    "Battery pack",
+    "printed, snaps out"
+   ],
+   "charger": [
+    "Charger board",
+    "TP4056, USB-C"
+   ],
+   "cell": [
+    "LiPo battery",
+    "103450, 1800 mAh"
+   ],
+   "cover": [
+    "Pack cover",
+    "printed"
+   ],
+   "switch": [
+    "Push switch",
+    "12 \u00d7 12 mm"
+   ],
+   "buzzer": [
+    "Buzzer",
+    "passive piezo"
+   ],
+   "led": [
+    "Green light",
+    "3 mm LED"
+   ],
+   "plugs": [
+    "Sockets",
+    "reader and battery"
+   ],
+   "xiao": [
+    "XIAO nRF52840",
+    "Seeed, from the kit"
+   ],
+   "lora": [
+    "LoRa board",
+    "Wio-SX1262, 865 MHz"
+   ],
+   "pcb": [
+    "Circuit board",
+    "66 \u00d7 35 mm"
+   ],
+   "case": [
+    "Case",
+    "printed"
+   ]
+  }
+ }
+}

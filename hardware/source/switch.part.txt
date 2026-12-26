@@ -1,0 +1,15 @@
+partdown 3
+part "Push switch" {
+  bought
+  designation "Tactile push switch, 12 x 12 x 7.3 mm, square stem, 4 legs"
+  mass 1 g
+  color "#2b2b2e"
+  // rough: simplified, without its legs. Stands on the circuit board at z 6.1
+  sketch body_plan on xy(6.1 mm) { body = rect(12 mm, 12 mm, corner: 0.6 mm) }
+  body = extrude(body_plan, 3.5 mm)
+  sketch round_plan on body.top { round = circle(d: 6.8 mm) }
+  round = extrude(round_plan, 0.8 mm)
+  sketch stem_plan on round.top { stem = rect(3.8 mm, 3.8 mm) }
+  stem = extrude(stem_plan, 3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

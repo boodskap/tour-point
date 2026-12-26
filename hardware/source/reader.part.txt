@@ -1,0 +1,22 @@
+partdown 3
+part "Card reader" {
+  use lid = part("lid.part")
+  bought
+  designation "RC522 card reader board, 13.56 MHz, 60 x 39.5 mm, without its pin header"
+  mass 9 g
+  color "#1f4f8f"
+  // rough: simplified, in the case's own x, y and z. Parts face down, antenna at the right
+  sketch plan on xy(18.4 mm) {
+    outline = rect(lid.reader_l, lid.reader_w, center: [0, lid.reader_y], corner: 1 mm)
+    holes = repeat(circle(d: 3 mm), at: [[-26 mm, lid.reader_y - 13 mm], [-26 mm, lid.reader_y + 13 mm], [26 mm, lid.reader_y - 17 mm], [26 mm, lid.reader_y + 17 mm]])
+    board = outline - holes
+  }
+  board = extrude(plan, 1.6 mm)
+  sketch chip_plan on board.bottom { chip = rect(5 mm, 5 mm, center: [-14 mm, 0 mm - lid.reader_y]) }
+  chip = extrude(chip_plan, 0.9 mm)
+  color chip.bottom + chip.sides "#26262a"
+  sketch crystal_plan on board.bottom { crystal = slot(from: [-19 mm, 9 mm - lid.reader_y], to: [-11 mm, 9 mm - lid.reader_y], width: 4.6 mm) }
+  crystal = extrude(crystal_plan, 3.5 mm)
+  color crystal.bottom + crystal.sides "#c9ced3"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

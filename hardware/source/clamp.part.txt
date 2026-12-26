@@ -1,0 +1,20 @@
+partdown 3
+part "Reader frame" {
+  use lid = part("lid.part")
+  material "PETG"
+  color "#4f8a96"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "ASA"
+  // Presses the reader board against the lid with strips of 1 mm foam tape. Open in the middle for the
+  // parts on the board and its wires
+  sketch plan on xy(15.4 mm) {
+    main = rect(62.4 mm, 39 mm, center: [-1.2 mm, lid.reader_y], corner: 1.4 mm)
+    ears = rect(75.2 mm, 8 mm, center: [0, lid.reader_y], corner: 2 mm)
+    opening = rect(56 mm, 31 mm, center: [-1 mm, lid.reader_y], corner: 2 mm)
+    outline = main + ears - opening
+  }
+  plate = extrude(plan, 2 mm)
+  screws = hole(plate.bottom, at: [[-34.6 mm, 0 mm - lid.reader_y], [34.6 mm, 0 mm - lid.reader_y]], d: 2.8 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(plate.bottom, at: [0, 0 mm - lid.reader_y])
+}

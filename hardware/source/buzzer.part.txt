@@ -1,0 +1,12 @@
+partdown 3
+part "Buzzer" {
+  bought
+  designation "Passive piezo buzzer, 12 mm, pins 7.6 mm apart"
+  mass 2 g
+  color "#26262a"
+  sketch plan on xy(6.1 mm) { outline = circle(d: 12 mm) }
+  body = extrude(plan, 8.5 mm)
+  sketch mouth_plan on body.top { mouth = circle(d: 2.4 mm) }
+  mouth = cut(mouth_plan, depth: 2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
